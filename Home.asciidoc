@@ -1,10 +1,26 @@
 Welcome to the principialogica wiki!
 April, 07 2018.
 
-I have found an encode scheme to solve CNF 3SAT instances. My scheme is able to solve
-half of possible solutions for each clause. My method consists in determine all possible
-solutions for first clause, choose one of these solutions and determine the validity of
-remaining clauses. Since we have a symbol by square of some TM we have:
+The most elementary propositional formula has the form:
 
-(s1 & s2 & s3) -> (s1 | s2 | s3)
-(s1 & s2 & s3) & (si & s(i+1) & s(i+2)) for all i
+    x#y@z
+
+with x,y,z being operands and # and @ binary operators.
+
+CASE 1:
+======
+     # = @  (same precedence)
+
+   Then, x#y@z = (x#y)@z
+               = w@z
+
+CASE 2:
+======
+    # != @  
+    In this case we can only have @># because #>@ is evaluated immediately. For this,
+
+        x#y@z = x#(y@z)
+              = x#w
+
+
+
